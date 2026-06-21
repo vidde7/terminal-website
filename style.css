@@ -1,0 +1,46 @@
+body {
+  background: black;
+  color: #e6e6e6;
+  font-family: monospace;
+  padding: 20px;
+}
+
+#terminal {
+  white-space: pre-wrap;
+}
+
+#input-line {
+  display: flex;
+}
+
+#input {
+  background: black;
+  color: #e6e6e6;
+  font-family: monospace;
+  border: none;
+  outline: none;
+  flex: 1;
+  margin-left: 5px;
+}
+
+.green {
+  color: #00ff0076;
+}
+
+.white {
+  color: #e6e6e6;
+}
+
+.gray {
+  color: gray;
+}
+
+a {
+  color: #00ff0076;
+  text-decoration: underline;
+}
+
+::selection {
+    background: #ffffff;
+    color: #333;
+}
