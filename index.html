@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>terminal.exe</title>
-
+  <title>vidde7@terminal</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="terminal"></div>
-  <div id="input-line">
-    <span class="green">user&gt;:</span>
-    <input id="input" autocomplete="off" autofocus spellcheck="false" />
-  </div>
+  <main class="shell">
+    <div id="terminal" aria-live="polite"></div>
+    <div id="input-line">
+      <span class="prompt">vidde7@home:~$</span>
+      <input id="input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" autofocus spellcheck="false" aria-label="Terminal command input" />
+    </div>
+  </main>
 
   <script src="script.js"></script>
 </body>
