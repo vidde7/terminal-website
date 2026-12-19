@@ -5,7 +5,6 @@ const COMMANDS = [
   "help",
   "about",
   "projects",
-  "clamshell",
   "links",
   "contact",
   "ls",
@@ -19,17 +18,18 @@ const FILES = {
   "about.txt": () =>
     "hi, i'm vidde7.\nbuilding Windows tools, Rust utilities, C# apps, and messing with reverse engineering.",
   "projects.txt": () => [
-    'clamshell         - Turn a Windows 11 laptop into a lid-closed home server (Rust) -> <a href="https://github.com/vidde7/clamshell" target="_blank" rel="noopener">github.com/vidde7/clamshell</a>',
-    'terminal-website  - This interactive terminal site (HTML/CSS/JS) -> <a href="https://github.com/vidde7/terminal-website" target="_blank" rel="noopener">github.com/vidde7/terminal-website</a>',
-    'krux.lol          - Organization -> <a href="https://krux.lol" target="_blank" rel="noopener">krux.lol</a> (<a href="https://github.com/kruxdevelopment" target="_blank" rel="noopener">github.com/kruxdevelopment</a>)',
-  ].join("\n"),
-  "clamshell.md": () => [
-    '<span class="accent">Clamshell</span> (Windows 11 x64, Rust)',
-    "Switch your Windows 11 laptop between normal User Mode and lid-closed Server Mode with one click.",
-    "Includes a native WebView2 desktop app, tray icon, web dashboard (Tailscale-ready), Docker/WSL2/service controls, and optional MCP support.",
+    '<span class="accent">clamshell</span> (Windows 11 x64, Rust)',
+    "  Turn a Windows 11 laptop into a lid-closed home server with one switch.",
+    "  Native WebView2 app, tray icon, web dashboard, Docker/WSL2/service controls, optional MCP.",
+    '  Repo:    <a href="https://github.com/vidde7/clamshell" target="_blank" rel="noopener">https://github.com/vidde7/clamshell</a>',
+    '  Install: <span class="muted">irm https://raw.githubusercontent.com/vidde7/clamshell/main/install.ps1 | iex</span>',
     "",
-    'Repo:    <a href="https://github.com/vidde7/clamshell" target="_blank" rel="noopener">https://github.com/vidde7/clamshell</a>',
-    'Install: <span class="muted">irm https://raw.githubusercontent.com/vidde7/clamshell/main/install.ps1 | iex</span>',
+    '<span class="accent">terminal-website</span> (HTML/CSS/JS)',
+    "  This interactive terminal site.",
+    '  Repo:    <a href="https://github.com/vidde7/terminal-website" target="_blank" rel="noopener">https://github.com/vidde7/terminal-website</a>',
+    "",
+    '<span class="accent">krux.lol</span> (Org)',
+    '  Site:    <a href="https://krux.lol" target="_blank" rel="noopener">https://krux.lol</a> (<a href="https://github.com/kruxdevelopment" target="_blank" rel="noopener">github.com/kruxdevelopment</a>)',
   ].join("\n"),
   "links.txt": () => [
     'GitHub:  <a href="https://github.com/vidde7" target="_blank" rel="noopener">https://github.com/vidde7</a>',
@@ -93,7 +93,6 @@ function runCommand(raw) {
         [
           `${cmdButton("about")}       - short intro`,
           `${cmdButton("projects")}    - things i've built`,
-          `${cmdButton("clamshell")}   - windows 11 laptop home-server app`,
           `${cmdButton("links")}       - github & org`,
           `${cmdButton("ls")}          - list files`,
           `cat &lt;file&gt;  - read a file`,
@@ -109,11 +108,8 @@ function runCommand(raw) {
       break;
 
     case "projects":
-      appendHtml(FILES["projects.txt"]());
-      break;
-
     case "clamshell":
-      appendHtml(FILES["clamshell.md"]());
+      appendHtml(FILES["projects.txt"]());
       break;
 
     case "links":
