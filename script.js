@@ -97,8 +97,7 @@ function runCommand(raw) {
           `${cmdButton("ls")}          - list files`,
           `cat &lt;file&gt;  - read a file`,
           `${cmdButton("whoami")}      - current user`,
-          `${cmdButton("clear")}       - clear screen (or Ctrl+L)`,
-          '<span class="muted">tip: use Tab to autocomplete and Up/Down for history</span>',
+          `${cmdButton("clear")}       - clear screen`,
         ].join("\n")
       );
       break;
@@ -164,7 +163,7 @@ function typeIntro() {
   line.appendChild(textSpan);
   terminal.appendChild(line);
 
-  const msg = "type 'help' for commands (or click any command)";
+  const msg = "type 'help' for commands";
   let i = 0;
 
   function step() {
