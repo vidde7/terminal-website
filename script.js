@@ -5,6 +5,7 @@ const COMMANDS = [
   "help",
   "about",
   "projects",
+  "oss",
   "links",
   "contact",
   "ls",
@@ -16,7 +17,11 @@ const COMMANDS = [
 
 const FILES = {
   "about.txt": () =>
-    "hi, i'm vidde7.\nbuilding Windows tools, Rust utilities, C# apps, and messing with reverse engineering.",
+    [
+      "hi, i'm vidde.",
+      "systems & backend dev working mostly with Rust, C++, C#, and Python.",
+      "building Windows tools, CLI utilities, and doing reverse engineering & game hacking on the side.",
+    ].join("\n"),
   "projects.txt": () => [
     '<span class="accent">clamshell</span> (Windows 11 x64, Rust)',
     "  Turn a Windows 11 laptop into a lid-closed home server with one switch.",
@@ -24,12 +29,34 @@ const FILES = {
     '  Repo:    <a href="https://github.com/vidde7/clamshell" target="_blank" rel="noopener">https://github.com/vidde7/clamshell</a>',
     '  Install: <span class="muted">irm https://raw.githubusercontent.com/vidde7/clamshell/main/install.ps1 | iex</span>',
     "",
+    '<span class="accent">CarbonInjector</span> (Windows, C#)',
+    "  Windows DLL injector written in C# with x64/x86 support.",
+    '  Repo:    <a href="https://github.com/vidde7/CarbonInjector" target="_blank" rel="noopener">https://github.com/vidde7/CarbonInjector</a>',
+    "",
+    '<span class="accent">CS2-external-box-esp</span> (Windows, C#)',
+    "  Small C# CS2 external ESP learning project with boxes and a step-by-step walkthrough.",
+    '  Repo:    <a href="https://github.com/vidde7/CS2-external-box-esp" target="_blank" rel="noopener">https://github.com/vidde7/CS2-external-box-esp</a>',
+    "",
+    '<span class="accent">Crosshair-Overlay</span> (Windows, C#)',
+    "  Lightweight customizable desktop crosshair overlay.",
+    '  Repo:    <a href="https://github.com/vidde7/Crosshair-Overlay" target="_blank" rel="noopener">https://github.com/vidde7/Crosshair-Overlay</a>',
+    "",
     '<span class="accent">terminal-website</span> (HTML/CSS/JS)',
     "  This interactive terminal site.",
     '  Repo:    <a href="https://github.com/vidde7/terminal-website" target="_blank" rel="noopener">https://github.com/vidde7/terminal-website</a>',
     "",
     '<span class="accent">krux.lol</span> (Org)',
     '  Site:    <a href="https://krux.lol" target="_blank" rel="noopener">https://krux.lol</a> (<a href="https://github.com/kruxdevelopment" target="_blank" rel="noopener">github.com/kruxdevelopment</a>)',
+  ].join("\n"),
+  "oss.txt": () => [
+    "selected merged open-source contributions:",
+    '  - <a href="https://github.com/mullvad/gotatun" target="_blank" rel="noopener">mullvad/gotatun</a> (Rust)',
+    '  - <a href="https://github.com/mxsm/rocketmq-rust" target="_blank" rel="noopener">mxsm/rocketmq-rust</a> (Rust)',
+    '  - <a href="https://github.com/esploro-group" target="_blank" rel="noopener">esploro-group</a>: autoxgb, regulus, sigc, eventindex (Python/Java/Rust)',
+    '  - <a href="https://github.com/GeekLuffy/ZeroDrag" target="_blank" rel="noopener">GeekLuffy/ZeroDrag</a> (Rust)',
+    '  - <a href="https://github.com/local-llm-net/llmdot" target="_blank" rel="noopener">local-llm-net/llmdot</a> (C#/.NET)',
+    '  - <a href="https://github.com/RustJX/rustjx" target="_blank" rel="noopener">RustJX/rustjx</a> (Rust)',
+    '  - <a href="https://github.com/decionis/agent-safe-pipeline" target="_blank" rel="noopener">decionis/agent-safe-pipeline</a>',
   ].join("\n"),
   "links.txt": () => [
     'GitHub:  <a href="https://github.com/vidde7" target="_blank" rel="noopener">https://github.com/vidde7</a>',
@@ -93,6 +120,7 @@ function runCommand(raw) {
         [
           `${cmdButton("about")}       - short intro`,
           `${cmdButton("projects")}    - things i've built`,
+          `${cmdButton("oss")}         - open-source contributions`,
           `${cmdButton("links")}       - github & org`,
           `${cmdButton("ls")}          - list files`,
           `cat &lt;file&gt;  - read a file`,
@@ -109,6 +137,10 @@ function runCommand(raw) {
     case "projects":
     case "clamshell":
       appendHtml(FILES["projects.txt"]());
+      break;
+
+    case "oss":
+      appendHtml(FILES["oss.txt"]());
       break;
 
     case "links":
